@@ -7,7 +7,7 @@ videos.json keeps every video found so far. Settings in it, changed by hand:
   "hide":    ids that must not be on the website
 Runs every hour on GitHub. By hand: python3 tools/update_videos.py  (add --offline to skip YouTube)
 """
-import html, json, pathlib, sys, time, urllib.request
+import html, json, pathlib, sys, time, urllib.error, urllib.request
 import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -33,13 +33,22 @@ def parse(xml):
             for e in ET.fromstring(xml).findall("a:entry", NS)]
 
 
-def merge(old, new, kind):
-    """New titles win, older videos that YouTube's list no longer shows (it stops at 15) stay.
-    A video that is missing between newer and older ones was taken offline, so it goes."""
+def gone(video_id):
+    """True only when YouTube says this video was removed or made private. No answer means: not gone."""
+    try:
+        urllib.request.urlopen("https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=" + video_id, timeout=20).close()
+    except urllib.error.HTTPError as e:
+        return e.code in (400, 401, 403, 404)
+    except Exception:
+        pass
+    return False
+
+
+def merge(old, new, kind, gone=gone):
+    """New titles win. A video that is missing from the list stays, unless YouTube says it is gone:
+    the list stops at 15, and GitHub sometimes gets an older copy without the newest video."""
     ids = {v["id"] for v in new}
-    oldest = min((v["date"] for v in new), default="")
-    full = len(new) >= 15
-    keep = [v for v in old if v["kind"] == kind and v["id"] not in ids and full and v["date"] < oldest]
+    keep = [v for v in old if v["kind"] == kind and v["id"] not in ids and not gone(v["id"])]
     return sorted([dict(v, kind=kind) for v in new] + keep, key=lambda v: v["date"], reverse=True)
 
 
