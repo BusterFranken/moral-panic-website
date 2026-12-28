@@ -105,6 +105,35 @@
   .signup__done-text { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.45; }
   [hidden] { display: none !important; }
 
+  /* ---- Videos: one big player, a row of episodes, a row of shorts ---- */
+  .videos { padding: clamp(48px, 6vw, 88px) var(--gutter) 0; }
+  .videos .section-title { padding-bottom: 18px; border-bottom: 4px solid var(--ink); }
+  .video { display: block; text-decoration: none; }
+  .video__frame { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--ink); overflow: hidden; }
+  .video--short .video__frame { aspect-ratio: 9 / 16; }
+  .video__frame img, .video__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+  .video__play { position: absolute; left: 0; bottom: 0; width: 52px; height: 52px; background: var(--red); }
+  .video__play::after { content: ""; position: absolute; left: 19px; top: 16px; border-left: 17px solid #FFFFFF; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+  .video:hover .video__play { background: var(--red-dark); }
+  .video__title { display: block; padding-top: 12px; font-size: 18px; font-weight: 700; line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; }
+  .stage { max-width: calc((100vh - 170px) * 16 / 9); min-width: min(100%, 560px); margin-top: 24px; }
+  .stage--short { max-width: 380px; min-width: 0; }
+  .stage .video__play { width: clamp(64px, 8vw, 104px); height: clamp(64px, 8vw, 104px); }
+  .stage .video__play::after { left: 38%; top: 50%; transform: translateY(-50%); border-left-width: clamp(20px, 2.6vw, 34px); border-top-width: clamp(12px, 1.6vw, 20px); border-bottom-width: clamp(12px, 1.6vw, 20px); }
+  .stage .video__title { padding-top: 16px; font-size: clamp(24px, 2.6vw, 38px); font-weight: 800; line-height: 1.08; }
+  .row { margin-top: clamp(36px, 4vw, 56px); }
+  .row__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; margin-bottom: 14px; }
+  .row__title { margin: 0; font-size: clamp(22px, 2vw, 28px); font-weight: 800; line-height: 1; text-transform: uppercase; }
+  .row__move { display: flex; gap: 4px; }
+  .row__move button { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 0; background: var(--ink); color: var(--cream); font: 700 22px/1 var(--font); cursor: pointer; }
+  .row__move button:hover { background: var(--red); color: #FFFFFF; }
+  .row__move button[disabled] { background: none; color: var(--halftone); cursor: default; }
+  /* The row runs off the right edge of the screen, so you can see there is more */
+  .row__list { display: flex; gap: 20px; margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 12px; scroll-padding: 0 var(--gutter); list-style: none; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .row__list::-webkit-scrollbar { display: none; }
+  .row__list li { flex: 0 0 clamp(260px, 29vw, 420px); scroll-snap-align: start; }
+  .row__list li:has(.video--short) { flex-basis: clamp(170px, 17vw, 240px); }
+
   /* ---- Channels ---- */
   .channels { padding: clamp(48px, 6vw, 88px) var(--gutter) clamp(40px, 5vw, 72px); }
   .channels .section-title { padding-bottom: 18px; }
@@ -146,6 +175,7 @@
 <header class="site-header">
   <img src="assets/logo/logo-horizontal.png" alt="Moral Panic">
   <nav class="site-nav" aria-label="Main">
+    <a href="#videos">Watch</a>
     <a href="#contact" data-mail="buster" data-subject="Moral Panic">Get in touch</a>
   </nav>
 </header>
@@ -160,8 +190,8 @@
   <section class="notify" id="notify">
     <p class="notify__intro">A video series exploring the fault lines of modernity, hosted by Raza Jafri and Buster Franken.</p>
     <div class="signup">
-      <div class="signup__kicker">Next episode</div>
-      <h2 class="signup__title">The Jensen interview</h2>
+      <div class="signup__kicker">By email</div>
+      <h2 class="signup__title">The next episode</h2>
       <p class="signup__text">Leave your email. We'll message you when it drops, and again for every episode after it.</p>
       <!-- Newsletter: Kit (kit.com). Without JavaScript the form posts straight to Kit; with it, the confirmation shows in place. -->
       <form class="signup__form" action="https://app.kit.com/forms/10191222/subscriptions" method="post" data-kit-form>
@@ -175,6 +205,40 @@
         <p class="signup__done-text">We'll message you when the next episode drops!</p>
       </div>
     </div>
+  </section>
+
+  <section class="videos" id="videos">
+    <!-- Filled by tools/update_videos.py. Changes between these marks are overwritten. -->
+    <!-- videos:start -->
+    <h2 class="section-title">Latest episode</h2>
+    <div class="stage" data-stage><a class="video" href="https://www.youtube.com/watch?v=-kRbR8Z6pYg" data-video="-kRbR8Z6pYg" rel="noopener"><span class="video__frame"><img src="https://i.ytimg.com/vi/-kRbR8Z6pYg/maxresdefault.jpg" alt="" width="1280" height="720"><span class="video__play" aria-hidden="true"></span></span><span class="video__title">Why Men in Relationships Visit a Sex Doll Brothel</span></a></div>
+    <div class="row" data-row>
+      <div class="row__head"><h3 class="row__title" id="row-episodes">More episodes</h3><div class="row__move" hidden><button type="button" data-move="-1" aria-label="More episodes: back">←</button><button type="button" data-move="1" aria-label="More episodes: further">→</button></div></div>
+      <ul class="row__list" aria-labelledby="row-episodes">
+        <li><a class="video" href="https://www.youtube.com/watch?v=StJ22c0CHOE" data-video="StJ22c0CHOE" rel="noopener"><span class="video__frame"><img src="https://i.ytimg.com/vi/StJ22c0CHOE/hq720.jpg" alt="" width="1280" height="720" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__title">How an Apartment Art Project Became a Robot Brothel</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/watch?v=R2G0pbaAMhE" data-video="R2G0pbaAMhE" rel="noopener"><span class="video__frame"><img src="https://i.ytimg.com/vi/R2G0pbaAMhE/hq720.jpg" alt="" width="1280" height="720" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__title">Who Actually Visits an AI Sex Doll Brothel?</span></a></li>
+        <li><a class="video" href="https://www.youtube.com/watch?v=Eqe_EGym_jc" data-video="Eqe_EGym_jc" rel="noopener"><span class="video__frame"><img src="https://i.ytimg.com/vi/Eqe_EGym_jc/hq720.jpg" alt="" width="1280" height="720" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__title">Who Wanted Jensen Huang Gone?</span></a></li>
+      </ul>
+    </div>
+    <div class="row" data-row>
+      <div class="row__head"><h3 class="row__title" id="row-shorts">Shorts</h3><div class="row__move" hidden><button type="button" data-move="-1" aria-label="Shorts: back">←</button><button type="button" data-move="1" aria-label="Shorts: further">→</button></div></div>
+      <ul class="row__list" aria-labelledby="row-shorts">
+        <li><a class="video video--short" href="https://www.youtube.com/shorts/6gt78Dc4Sx4" data-video="6gt78Dc4Sx4" rel="noopener"><span class="video__frame"><img src="https://i.ytimg.com/vi/6gt78Dc4Sx4/oardefault.jpg" alt="" width="1080" height="1920" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__title">we called his partner right after leaving cybrothel</span></a></li>
+        <li><a class="video video--short" href="https://www.youtube.com/shorts/VtlkDBYmnwI" data-video="VtlkDBYmnwI" rel="noopener"><span class="video__frame"><img src="https://i.ytimg.com/vi/VtlkDBYmnwI/oardefault.jpg" alt="" width="1080" height="1920" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__title">why he refused to blur his face</span></a></li>
+        <li><a class="video video--short" href="https://www.youtube.com/shorts/jKD9O4AAQg0" data-video="jKD9O4AAQg0" rel="noopener"><span class="video__frame"><img src="https://i.ytimg.com/vi/jKD9O4AAQg0/oardefault.jpg" alt="" width="1080" height="1920" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__title">the business model behind cybrothel</span></a></li>
+        <li><a class="video video--short" href="https://www.youtube.com/shorts/6bs-mi2K3DA" data-video="6bs-mi2K3DA" rel="noopener"><span class="video__frame"><img src="https://i.ytimg.com/vi/6bs-mi2K3DA/oardefault.jpg" alt="" width="1080" height="1920" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__title">what comes after human-shaped dolls</span></a></li>
+        <li><a class="video video--short" href="https://www.youtube.com/shorts/0OdvqCSv_kQ" data-video="0OdvqCSv_kQ" rel="noopener"><span class="video__frame"><img src="https://i.ytimg.com/vi/0OdvqCSv_kQ/oardefault.jpg" alt="" width="1080" height="1920" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__title">why fetish guys aren&#x27;t his actual customers</span></a></li>
+        <li><a class="video video--short" href="https://www.youtube.com/shorts/7BoUcd4Rzpc" data-video="7BoUcd4Rzpc" rel="noopener"><span class="video__frame"><img src="https://i.ytimg.com/vi/7BoUcd4Rzpc/oardefault.jpg" alt="" width="1080" height="1920" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__title">who actually books a session at cybrothel</span></a></li>
+        <li><a class="video video--short" href="https://www.youtube.com/shorts/erFDEgMOhi0" data-video="erFDEgMOhi0" rel="noopener"><span class="video__frame"><img src="https://i.ytimg.com/vi/erFDEgMOhi0/oardefault.jpg" alt="" width="1080" height="1920" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__title">early startup trenches at cybrothel</span></a></li>
+        <li><a class="video video--short" href="https://www.youtube.com/shorts/-z2dJvXuhDI" data-video="-z2dJvXuhDI" rel="noopener"><span class="video__frame"><img src="https://i.ytimg.com/vi/-z2dJvXuhDI/oardefault.jpg" alt="" width="1080" height="1920" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__title">asking the cybrothel founder where he buys dolls</span></a></li>
+        <li><a class="video video--short" href="https://www.youtube.com/shorts/6snbgX9Gflo" data-video="6snbgX9Gflo" rel="noopener"><span class="video__frame"><img src="https://i.ytimg.com/vi/6snbgX9Gflo/oardefault.jpg" alt="" width="1080" height="1920" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__title">landlord conversation of a lifetime</span></a></li>
+        <li><a class="video video--short" href="https://www.youtube.com/shorts/KLaAdHbdnBQ" data-video="KLaAdHbdnBQ" rel="noopener"><span class="video__frame"><img src="https://i.ytimg.com/vi/KLaAdHbdnBQ/oardefault.jpg" alt="" width="1080" height="1920" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__title">watch the full interview with jensen - link in biography</span></a></li>
+        <li><a class="video video--short" href="https://www.youtube.com/shorts/e2yMR3WI0-4" data-video="e2yMR3WI0-4" rel="noopener"><span class="video__frame"><img src="https://i.ytimg.com/vi/e2yMR3WI0-4/oardefault.jpg" alt="" width="1080" height="1920" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__title">The Alignment Problem - Who wants Jensen Gone?</span></a></li>
+        <li><a class="video video--short" href="https://www.youtube.com/shorts/chs-Q8TBjcM" data-video="chs-Q8TBjcM" rel="noopener"><span class="video__frame"><img src="https://i.ytimg.com/vi/chs-Q8TBjcM/oardefault.jpg" alt="" width="1080" height="1920" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__title">Jensen on Alignment</span></a></li>
+        <li><a class="video video--short" href="https://www.youtube.com/shorts/nwvRz6XKVK0" data-video="nwvRz6XKVK0" rel="noopener"><span class="video__frame"><img src="https://i.ytimg.com/vi/nwvRz6XKVK0/oardefault.jpg" alt="" width="1080" height="1920" loading="lazy"><span class="video__play" aria-hidden="true"></span></span><span class="video__title">Jensen’s P(DOOM)</span></a></li>
+      </ul>
+    </div>
+    <!-- videos:end -->
   </section>
 
   <section class="channels" id="channels">
@@ -216,6 +280,58 @@
         links[i].addEventListener(type, function () { arm(this); }, { passive: true });
       });
     }
+  })();
+
+  // Videos play on this page. YouTube's player only loads when someone presses play.
+  // Without JavaScript, or with cmd/ctrl-click, a video opens on YouTube.
+  (function () {
+    var playing = null;
+    function stop() {
+      if (!playing) return;
+      playing.frame.replaceWith(playing.link);
+      playing = null;
+    }
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('[data-video]');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
+      event.preventDefault();
+      stop();
+      var title = link.querySelector('.video__title');
+      var box = document.createElement('div');
+      box.className = link.className;
+      var frame = document.createElement('span');
+      frame.className = 'video__frame';
+      var player = document.createElement('iframe');
+      player.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(link.dataset.video) + '?autoplay=1&playsinline=1&rel=0';
+      player.title = title.textContent;
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.appendChild(player);
+      box.appendChild(frame);
+      box.appendChild(title.cloneNode(true));
+      link.replaceWith(box);
+      playing = { frame: box, link: link };
+      player.focus();
+    });
+
+    // Arrows next to a row; hidden when everything already fits.
+    document.querySelectorAll('[data-row]').forEach(function (row) {
+      var list = row.querySelector('.row__list'), move = row.querySelector('.row__move'), buttons = move.querySelectorAll('button');
+      function show() {
+        var room = list.scrollWidth - list.clientWidth;
+        move.hidden = room < 8;
+        buttons[0].disabled = list.scrollLeft < 8;
+        buttons[1].disabled = list.scrollLeft > room - 8;
+      }
+      move.addEventListener('click', function (event) {
+        var b = event.target.closest('[data-move]');
+        if (b) list.scrollBy({ left: b.dataset.move * list.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+      list.addEventListener('scroll', show, { passive: true });
+      window.addEventListener('resize', show);
+      show();
+    });
   })();
 
   // Sends the signup to Kit in the background and swaps the form for the confirmation.
